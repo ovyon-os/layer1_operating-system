@@ -1,0 +1,6 @@
+[Unit]
+Description=ovyonos zram targets
+Documentation=man:systemd.target(5)
+
+[Install]
+WantedBy=multi-user.target

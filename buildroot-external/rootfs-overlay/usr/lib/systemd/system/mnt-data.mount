@@ -1,0 +1,18 @@
+[Unit]
+Description=ovyonos data partition
+Wants=ovyonos-expand.service
+DefaultDependencies=no
+After=ovyonos-expand.service
+Before=umount.target local-fs.target
+Conflicts=umount.target
+After=systemd-fsck@dev-disk-by\x2dlabel-ovyonos\x2ddata.service
+Wants=systemd-fsck@dev-disk-by\x2dlabel-ovyonos\x2ddata.service systemd-growfs@mnt-data.service
+
+[Mount]
+What=/dev/disk/by-label/ovyonos-data
+Where=/mnt/data
+Type=ext4
+Options=commit=30
+
+[Install]
+WantedBy=local-fs.target

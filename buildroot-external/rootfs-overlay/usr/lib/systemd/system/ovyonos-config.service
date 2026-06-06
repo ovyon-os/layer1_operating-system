@@ -1,0 +1,11 @@
+[Unit]
+Description=ovyonos Configuration Manager
+After=ovyonos-bind.target network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ovyonos-config
+
+[Install]
+WantedBy=multi-user.target
+Alias=ovyonos-config.service

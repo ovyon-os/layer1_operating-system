@@ -1,0 +1,11 @@
+#!/bin/sh
+# ==============================================================================
+# HA utility
+# ==============================================================================
+
+if [ -t 1 ]; then
+	# stdout (fd 1) must be terminal, otherwise `-t` causes error
+	docker exec -it ovyon_cli ha "$@"
+else
+	docker exec -i ovyon_cli ha "$@"
+fi
